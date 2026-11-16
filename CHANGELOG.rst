@@ -1,6 +1,7 @@
 1.14.3 - Unreleased
 -------------------
 
+- feat: :meth:`.Table.resample` distributes the increments of cumulative meter readings into business-calendar buckets, keeping segments that span missing readings, resets or over-long intervals as unknown. It returns the auditable segments and a bucket report with effective coverage and a completeness flag, so incomplete buckets stay null while known zero consumption is ``0``.
 - feat: :class:`.Median`, :class:`.Percentiles`, :class:`.Quartiles`, :class:`.Quintiles`, :class:`.Deciles` and :class:`.IQR` can be applied to :class:`.TimeDelta` columns, like :class:`.Sum` and :class:`.Mean`.
 - fix: :meth:`.Table.distinct` now deduplicates rows when ``key`` is a sequence of column names.
 - fix: :class:`.Rank` ranks null values last when ``reverse=True``.
